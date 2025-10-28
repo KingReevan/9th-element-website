@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import WhatsAppButton from "./components/WhatsAppButton";
 
 function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -36,10 +37,13 @@ function MobileMenu() {
           </div>
 
           <nav className="mt-8 flex flex-col gap-4 text-lg">
-            <a onClick={() => setOpen(false)} href="#services" className="block">Services</a>
-            <a onClick={() => setOpen(false)} href="#projects" className="block">Projects</a>
-            <a onClick={() => setOpen(false)} href="#about" className="block">About</a>
-            <a onClick={() => setOpen(false)} href="#contact" className="block text-yellow-600 font-medium">Contact</a>
+            <a onClick={() => setOpen(false)} href="/services" className="block">Services</a>
+            <a onClick={() => setOpen(false)} href="/projects" className="block">Projects</a>
+            <a onClick={() => setOpen(false)} href="/locations" className="block">Locations</a>
+            <a onClick={() => setOpen(false)} href="/about" className="block">About</a>
+            <a onClick={() => setOpen(false)} href="/careers" className="block">Careers</a>
+            <a onClick={() => setOpen(false)} href="/blog" className="block">Blog</a>
+            <a onClick={() => setOpen(false)} href="/contact" className="block text-yellow-600 font-medium">Contact</a>
           </nav>
         </div>
       )}
@@ -50,6 +54,7 @@ function MobileMenu() {
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900">
+      <WhatsAppButton />
       <header className="border-b border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-between">
           <a href="#home" className="flex items-center gap-3">
@@ -63,10 +68,13 @@ export default function Home() {
           </a>
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6 text-sm text-slate-700">
-            <a href="#services" className="hover:text-slate-900">Services</a>
-            <a href="#projects" className="hover:text-slate-900">Projects</a>
-            <a href="#about" className="hover:text-slate-900">About</a>
-            <a href="#contact" className="text-yellow-600 font-medium hover:underline">Contact</a>
+            <a href="/services" className="hover:text-slate-900">Services</a>
+            <a href="/projects" className="hover:text-slate-900">Projects</a>
+            <a href="/locations" className="hover:text-slate-900">Locations</a>
+            <a href="/about" className="hover:text-slate-900">About</a>
+            <a href="/careers" className="hover:text-slate-900">Careers</a>
+            <a href="/blog" className="hover:text-slate-900">Blog</a>
+            <a href="/contact" className="text-yellow-600 font-medium hover:underline">Contact</a>
           </nav>
 
           {/* Mobile menu button */}
@@ -113,6 +121,31 @@ export default function Home() {
               <div className="mt-6 text-slate-700 text-sm">
                 <p className="italic">"Delivered on time and above expectations — communication was excellent throughout the project."</p>
                 <p className="mt-3 text-xs text-slate-500">— Satisfied client</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Stats Section */}
+        <section className="mt-12 sm:mt-16">
+          <div className="rounded-xl bg-white p-8 shadow-sm">
+            <h2 className="text-center text-2xl font-semibold mb-8">Our Track Record</h2>
+            <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+              <div className="text-center">
+                <div className="text-3xl sm:text-4xl font-bold text-yellow-600">250+</div>
+                <div className="mt-2 text-sm text-slate-600">Completed Projects</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl sm:text-4xl font-bold text-yellow-600">500+</div>
+                <div className="mt-2 text-sm text-slate-600">Happy Customers</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl sm:text-4xl font-bold text-yellow-600">15+</div>
+                <div className="mt-2 text-sm text-slate-600">Awards Received</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl sm:text-4xl font-bold text-yellow-600">8</div>
+                <div className="mt-2 text-sm text-slate-600">Locations Worldwide</div>
               </div>
             </div>
           </div>
@@ -199,11 +232,35 @@ export default function Home() {
         </section>
 
         <footer className="mt-16 border-t border-slate-200 pt-8 text-sm text-slate-600">
-          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <div>© {new Date().getFullYear()} 8th Element. All rights reserved.</div>
-            <div className="flex gap-4">
-              <a href="#privacy" className="hover:underline">Privacy</a>
-              <a href="#terms" className="hover:underline">Terms</a>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+              <div>
+                <div className="font-medium">8th Element</div>
+                <div className="mt-2 text-sm text-slate-600">© {new Date().getFullYear()} 8th Element. All rights reserved.</div>
+              </div>
+
+              <div>
+                <div className="font-medium">Company</div>
+                <ul className="mt-2 space-y-2">
+                  <li><a href="/about" className="hover:underline">About</a></li>
+                  <li><a href="/careers" className="hover:underline">Careers</a></li>
+                  <li><a href="/blog" className="hover:underline">Blog</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <div className="font-medium">Support & Info</div>
+                <ul className="mt-2 space-y-2">
+                  <li><a href="/contact" className="hover:underline">Contact</a></li>
+                  <li><a href="/locations" className="hover:underline">Locations</a></li>
+                  <li><a href="/privacy" className="hover:underline">Privacy</a></li>
+                  <li><a href="/terms" className="hover:underline">Terms</a></li>
+                </ul>
+                <div className="mt-4 text-sm text-slate-700">
+                  <div>hello@8thelement.com</div>
+                  <div className="mt-1">+1 (234) 567-890</div>
+                </div>
+              </div>
             </div>
           </div>
         </footer>
